@@ -8,9 +8,11 @@ Giả thuyết là các dự đoán người nhỏ có điểm thấp giúp tìm
 
 ### Dữ liệu và quyền sử dụng
 
-COCO val2017 có ảnh thật và khung bao người để đối chiếu. Lấy ngẫu nhiên 220 ID từ danh sách ID đã sắp xếp bằng seed 1617, trước khi lọc theo bất kỳ nhãn nào. 20 ảnh đầu dành cho dev, 200 ảnh sau là pool. Tách theo ID ảnh. COCO không cung cấp mã cảnh cho phép chia này nên manifest ghi unknown. Chưa kiểm tra các cảnh gần trùng. Các ngưỡng được ấn định cho lần chạy này. Báo cáo chưa có so sánh các ngưỡng trên dev.
+COCO val2017 có ảnh thật và khung bao người để đối chiếu. Lấy ngẫu nhiên 220 ID từ danh sách ID đã sắp xếp bằng seed 1617, trước khi lọc theo bất kỳ nhãn nào. 20 ảnh đầu dành cho dev, 200 ảnh sau là pool. Tách theo ID ảnh. COCO không cung cấp mã cảnh cho phép chia này nên manifest ghi unknown. Chưa kiểm tra các cảnh gần trùng. Các ngưỡng được ấn định cho lần chạy này. 20 ảnh dev được giữ riêng, chưa dùng tối ưu tham số. Kiểm tra bổ sung sau khi khóa danh sách ghi nhận 1/20 ảnh dev có lỗi mục tiêu.
 
 [Manifest](data_manifest.csv) ghi nguồn, quyền dùng cho lab phi thương mại và SHA-256 từng ảnh. Ảnh gốc và trọng số tải vào bộ nhớ đệm cục bộ. Ba ảnh minh họa bên dưới đã đối chiếu giấy phép trên trang tác giả. Nhãn do COCO cung cấp theo CC BY 4.0. Mã thư viện Torchvision dùng BSD-3-Clause, trọng số lấy từ bản phát hành chính thức. [Điều khoản COCO](https://cocodataset.org/#termsofuse) · [Torchvision](https://github.com/pytorch/vision)
+
+Nguyễn Nhật Minh đã đối chiếu nguồn ảnh theo phần đóng góp được nhóm xác nhận. Manifest ghi người kiểm cùng phần hỗ trợ của Codex. SHA-256 chỉ ảnh gốc, còn transformations mô tả cả việc tạo bản vẽ khung cho ba ảnh minh họa.
 
 ### Cài đặt và chạy lại
 
@@ -22,6 +24,22 @@ python coco_lab.py
 ```
 
 Lần đầu cần mạng để tải chỉ mục COCO, ảnh và trọng số. Chương trình lưu [dự đoán](evidence/predictions.json) và [danh sách đã khóa](evidence/locked.json) rồi mới dùng nhãn pool để xác minh. Hàm xếp hạng chỉ nhận kết quả suy luận. Tệp COCO trong evidence/ dùng ID số của ảnh.
+
+Có thể kiểm lại kết quả bằng Python chuẩn, dùng dự đoán đã lưu và nhãn COCO trích trong repo, không cần cài PyTorch hoặc tải dữ liệu:
+
+```powershell
+python audit_pool.py
+```
+
+Lệnh đối chiếu danh sách khóa, 40 dòng CSV và minh chứng, rồi xuất [tóm tắt](evidence/audit_summary.json) và [kết quả toàn pool](evidence/pool_verification.json). [Nhãn trích](evidence/annotation_subset.json) gồm khung person không phải crowd của 220 ảnh, giữ thứ tự nhãn và ghi SHA-256 tệp COCO gốc. Có thể dựng lại nhãn trích bằng:
+
+```powershell
+python audit_pool.py --annotations .cache/instances_val2017.json
+```
+
+Nhãn trích được ghi nguồn COCO Consortium, CC BY 4.0. Kiểm tra offline xác nhận phép tính từ dự đoán đã lưu. Lệnh chạy detector đầy đủ ở trên dùng để tạo lại dự đoán từ ảnh.
+
+Script giữ các trường kiểm quyền và biến đổi đã nhập trong manifest khi chạy lại. Khi manifest chưa tồn tại, script tạo đủ tiêu đề cột và để quyền ở review, người kiểm ở unknown để nhóm kiểm tra trước khi dùng kết quả đó làm bản nộp.
 
 ### Đối chứng và kết quả
 

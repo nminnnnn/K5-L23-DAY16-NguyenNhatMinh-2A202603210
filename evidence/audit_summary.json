@@ -1,0 +1,13 @@
+{
+  "stage": "post-selection audit; no parameter tuning",
+  "pool_size": 200,
+  "pool_images_with_failure": 10,
+  "dev_size": 20,
+  "dev_images_with_failure": 1,
+  "k": 20,
+  "baseline_hits": 0,
+  "proposed_hits": 5,
+  "random_expected_hits": 1.0,
+  "random_zero_probability": 0.3397743762367859,
+  "locked_sha256": "dd43ef1bef223fd97f7de30a485c265e3658968b5f64e5d3349403e4f0e03368"
+}

@@ -1,0 +1,834 @@
+{
+  "3553": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "3845": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "8690": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "11122": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "11197": {
+    "small_person_count": 1,
+    "missed_indices": [
+      3
+    ]
+  },
+  "15517": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "16502": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "18519": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "20571": {
+    "small_person_count": 2,
+    "missed_indices": [
+      2
+    ]
+  },
+  "23751": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "27186": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "33368": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "38210": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "41872": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "42178": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "44068": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "49060": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "50896": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "54654": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "58705": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "59386": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "61333": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "65288": {
+    "small_person_count": 1,
+    "missed_indices": []
+  },
+  "66771": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "69795": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "71226": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "78426": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "80022": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "84241": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "84492": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "85478": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "85911": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "88265": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "89648": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "89670": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "98520": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "98716": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "102707": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "104612": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "105455": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "113403": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "118367": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "120584": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "129054": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "136466": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "139099": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "143556": {
+    "small_person_count": 1,
+    "missed_indices": []
+  },
+  "144984": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "152120": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "153568": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "160666": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "162130": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "164115": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "164363": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "165500": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "166166": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "176037": {
+    "small_person_count": 2,
+    "missed_indices": []
+  },
+  "181816": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "183500": {
+    "small_person_count": 1,
+    "missed_indices": []
+  },
+  "184791": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "187236": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "189436": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "190923": {
+    "small_person_count": 6,
+    "missed_indices": []
+  },
+  "191845": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "193181": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "194216": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "195754": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "199310": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "201072": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "207538": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "209142": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "213816": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "216636": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "216739": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "217872": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "223738": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "225757": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "229747": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "243989": {
+    "small_person_count": 1,
+    "missed_indices": []
+  },
+  "249025": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "253386": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "256195": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "261116": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "267351": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "271402": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "273760": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "277197": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "280710": {
+    "small_person_count": 3,
+    "missed_indices": [
+      3
+    ]
+  },
+  "281414": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "282046": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "284764": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "287291": {
+    "small_person_count": 1,
+    "missed_indices": [
+      4
+    ]
+  },
+  "290619": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "290843": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "292082": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "295138": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "300155": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "302165": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "302452": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "305343": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "306139": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "308466": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "310622": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "314251": {
+    "small_person_count": 5,
+    "missed_indices": []
+  },
+  "314914": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "315219": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "319100": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "321887": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "325838": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "326627": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "327890": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "329080": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "332455": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "333697": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "344621": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "347544": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "349678": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "351823": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "355169": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "358195": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "359781": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "359937": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "361147": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "363840": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "364884": {
+    "small_person_count": 12,
+    "missed_indices": [
+      2,
+      3,
+      5,
+      6,
+      10,
+      11
+    ]
+  },
+  "366611": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "371472": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "372317": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "376478": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "383621": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "383842": {
+    "small_person_count": 1,
+    "missed_indices": []
+  },
+  "384949": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "388056": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "404534": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "405195": {
+    "small_person_count": 1,
+    "missed_indices": [
+      1
+    ]
+  },
+  "407943": {
+    "small_person_count": 1,
+    "missed_indices": []
+  },
+  "411774": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "411938": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "414034": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "415536": {
+    "small_person_count": 1,
+    "missed_indices": []
+  },
+  "419096": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "421455": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "424521": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "424642": {
+    "small_person_count": 1,
+    "missed_indices": [
+      2
+    ]
+  },
+  "425390": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "426268": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "427055": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "427160": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "429530": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "436883": {
+    "small_person_count": 1,
+    "missed_indices": []
+  },
+  "441286": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "441586": {
+    "small_person_count": 2,
+    "missed_indices": []
+  },
+  "442161": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "442822": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "446574": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "446651": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "450303": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "451155": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "453860": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "453981": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "460683": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "462904": {
+    "small_person_count": 3,
+    "missed_indices": []
+  },
+  "463802": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "468245": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "472030": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "479030": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "479732": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "480021": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "491130": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "504000": {
+    "small_person_count": 10,
+    "missed_indices": [
+      3,
+      6,
+      9
+    ]
+  },
+  "504074": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "513041": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "517523": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "524456": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "525600": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "526197": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "526392": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "527616": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "528705": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "530466": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "530836": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "531495": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "533206": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "534605": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "534664": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "541952": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "544444": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "546626": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "549390": {
+    "small_person_count": 7,
+    "missed_indices": [
+      1,
+      6,
+      11
+    ]
+  },
+  "553511": {
+    "small_person_count": 1,
+    "missed_indices": []
+  },
+  "553788": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "558213": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "562197": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "565153": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "566042": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "569059": {
+    "small_person_count": 6,
+    "missed_indices": [
+      0,
+      2,
+      4,
+      7
+    ]
+  },
+  "569700": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "570169": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "571857": {
+    "small_person_count": 0,
+    "missed_indices": []
+  },
+  "581062": {
+    "small_person_count": 0,
+    "missed_indices": []
+  }
+}

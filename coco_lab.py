@@ -10,14 +10,16 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from time import sleep
 
-import torch
-from PIL import Image, ImageDraw
-from torchvision.models.detection import FasterRCNN_ResNet50_FPN_V2_Weights, fasterrcnn_resnet50_fpn_v2
 
 CACHE = Path(".cache")
 OUT = Path("evidence")
 BASE = "https://s3.amazonaws.com/images.cocodataset.org/"
 K = 20
+MANIFEST_COLUMNS = (
+    "sample_id,source_name,source_url,source_version,source_item_id,access_date,"
+    "license_ref,rights_status,approved_use,rights_checked_on,rights_checked_by,"
+    "share_allowed,transformations,checksum,role,group_id"
+).split(",")
 
 
 def download(pair):
@@ -40,6 +42,18 @@ def dump(name, obj):
     (OUT/name).write_text(json.dumps(obj, indent=1, ensure_ascii=False), encoding="utf8")
 
 
+def verify_people(predictions, ground_truth):
+    available = set(range(len(ground_truth)))
+    for box, confidence in sorted(predictions, key=lambda item: -item[1]):
+        if confidence < .30 or not available:
+            break
+        index = max(sorted(available), key=lambda k: iou(box, ground_truth[k]))
+        if iou(box, ground_truth[index]) >= .50:
+            available.remove(index)
+    return [k for k in sorted(available)
+            if ground_truth[k][3] - ground_truth[k][1] < 32]
+
+
 def iou(a,b):
     area = lambda t: (t[2]-t[0])*(t[3]-t[1])
     inter = max(0,min(a[2],b[2])-max(a[0],b[0]))*max(0,min(a[3],b[3])-max(a[1],b[1]))
@@ -47,6 +61,11 @@ def iou(a,b):
 
 
 def main():
+    from PIL import Image, ImageDraw
+    import torch
+    from torchvision.models.detection import (
+        FasterRCNN_ResNet50_FPN_V2_Weights, fasterrcnn_resnet50_fpn_v2,
+    )
     CACHE.mkdir(exist_ok=True)
     OUT.mkdir(exist_ok=True)
     annotation_path = CACHE/"instances_val2017.json"
@@ -92,14 +111,7 @@ def main():
             if ann["image_id"]==i and ann["category_id"]==1 and not ann["iscrowd"]:
                 x,y,w,h = ann["bbox"]
                 gt.append([x,y,x+w,y+h])
-        available = set(range(len(gt)))
-        for box,p in sorted(preds[i],key=lambda item:-item[1]):
-            if p<.30 or not available:
-                break
-            j = max(sorted(available),key=lambda k:iou(box,gt[k]))
-            if iou(box,gt[j])>=.50:
-                available.remove(j)
-        missed = [j for j in sorted(available) if gt[j][3]-gt[j][1]<32]
+        missed = verify_people(preds[i], gt)
         records[i] = dict(gt=gt,missed=missed,weak_count=score(i),source=images[i]["flickr_url"])
         dump(f"{i}.json",records[i])
     with (OUT/"selected.csv").open("w",newline="",encoding="utf8") as f:
@@ -110,14 +122,29 @@ def main():
                 writer.writerow([method,rank,i,str(bool(records[i]["missed"])).lower(),f"evidence/{i}.json"])
             print(method,sum(bool(records[i]["missed"]) for i in items),"/",K)
     published = {364884,549390,190923}
-    header = Path("data_manifest.csv").read_text(encoding="utf-8-sig").splitlines()[0].split(",")
+    manifest_path = Path("data_manifest.csv")
+    previous = {}
+    if manifest_path.exists():
+        with manifest_path.open(encoding="utf-8-sig", newline="") as fp:
+            previous = {row["sample_id"]: row for row in csv.DictReader(fp)}
+    header = MANIFEST_COLUMNS
     with Path("data_manifest.csv").open("w",newline="",encoding="utf8") as f:
         writer=csv.writer(f)
         writer.writerow(header)
         for i in ids:
             im = images[i]
             lic = licenses[im["license"]]
-            writer.writerow([i,"MS COCO",im["coco_url"],"val2017",i,"2026-11-30",lic["url"],"allowed","noncommercial educational analysis","2026-11-30","Codex","yes" if i in published else "review","original",hashlib.sha256((CACHE/im["file_name"]).read_bytes()).hexdigest(),"dev" if i in dev else "pool","unknown"])
+            row = dict(zip(header, [i,"MS COCO",im["coco_url"],"val2017",i,
+                "2026-11-30",lic["url"],"review","noncommercial educational analysis",
+                "","unknown","review","original image; inference resize only",
+                hashlib.sha256((CACHE/im["file_name"]).read_bytes()).hexdigest(),
+                "dev" if i in dev else "pool","unknown"]))
+            for field in ("license_ref", "rights_status", "approved_use",
+                          "rights_checked_on", "rights_checked_by", "share_allowed",
+                          "transformations", "group_id"):
+                if str(i) in previous:
+                    row[field] = previous[str(i)][field]
+            writer.writerow([row[field] for field in header])
     for i in sorted(published.intersection(records)):
         im = images[i]
         with Image.open(CACHE/im["file_name"]) as photo:
@@ -130,6 +157,8 @@ def main():
             if j in records[i]["missed"]:
                 pen.rectangle(b,outline="#ff3028",width=3)
         overlay.save(OUT/f"photo-{i}.jpg",quality=92)
+    from audit_pool import audit
+    audit(annotation_path)
 
 
 if __name__=="__main__":
