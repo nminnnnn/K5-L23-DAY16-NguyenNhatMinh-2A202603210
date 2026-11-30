@@ -4,13 +4,19 @@
   "track": "A",
   "status": "partial",
   "protocol": {
-    "pool": "Synthetic pedestrians v1, scene-020 to scene-219",
+    "pool": "COCO 2017 val, 200 images; split seed 1617",
     "evaluation_unit": "image",
-    "baseline": {"name": "Uniform random without replacement", "seed": 16},
-    "proposed": {"name": "Count boxes h<32 and score in [0.30,0.75), break ties by sample_id", "seed": null},
-    "split_rule": "Independent scene per seed; scenes 000-019 dev, 020-219 pool.",
-    "verification_rule": "Silhouette template detector v1, threshold 0.75, IoU >= 0.50. Open pool labels after locking both lists.",
+    "baseline": {
+      "name": "Uniform random without replacement",
+      "seed": 16
+    },
+    "proposed": {
+      "name": "Count predicted persons with height <32 px and 0.05 <= score <0.30; ties by numeric ID",
+      "seed": null
+    },
+    "split_rule": "Sample 220 from sorted val IDs without labels (seed 1617); first 20 dev, remaining 200 pool.",
+    "verification_rule": "Torchvision FasterRCNN_ResNet50_FPN_V2_Weights.COCO_V1. Person score >=0.30; greedy one-to-one IoU >=0.50 with non-crowd person boxes, descending score.",
     "k": 20,
-    "target_failure": "At least one simulated person under 32 pixels tall in the original image with no matching person detection."
+    "target_failure": "At least one unmatched non-crowd person with original COCO bbox height <32 px."
   }
 }

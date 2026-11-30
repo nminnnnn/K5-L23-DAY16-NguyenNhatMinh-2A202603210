@@ -1,51 +1,55 @@
-﻿# Day 16 · Đề A · Tìm ảnh có người nhỏ bị bỏ sót
+﻿# Day 16 · Đề A · Tìm ảnh có người nhỏ bị Faster R-CNN bỏ sót
 
-Trên 200 cảnh mô phỏng, ưu tiên ảnh có nhiều dự đoán nhỏ dưới ngưỡng phát hiện tìm được 13/20 ảnh có lỗi. Lấy mẫu ngẫu nhiên tìm được 11/20.
+Với ngân sách kiểm tra 20 ảnh trong kho 200 ảnh COCO val2017, phương pháp đề xuất tìm được **5 ảnh có lỗi**, chọn ngẫu nhiên tìm được **0 ảnh**. [Kết quả từng ảnh](evidence/selected.csv) · [Cấu hình](submission.json)
 
 ### Vấn đề và nghiên cứu
 
-Khi chỉ đủ thời gian kiểm tra 20 ảnh, đếm các vùng nhỏ có hình dáng gần người có giúp tìm thêm ca bỏ sót? Bộ thí nghiệm dùng [tài liệu Pillow về mặt nạ và khung bao](https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.Image.getbbox) để trích khung từ pixel. Phép thử dựa trên giả thuyết rằng dự đoán yếu vẫn mang thông tin về người ở xa.
+Giả thuyết là các dự đoán người nhỏ có điểm thấp giúp tìm thêm ảnh có người nhỏ bị bỏ sót. Faster R-CNN ResNet-50 FPN v2 trả về khung bao, lớp và điểm từng đối tượng, phù hợp để thử giả thuyết này. Dùng trọng số COCO_V1, không huấn luyện thêm. [Tài liệu kỹ thuật Torchvision](https://docs.pytorch.org/vision/main/models/generated/torchvision.models.detection.fasterrcnn_resnet50_fpn_v2.html)
 
 ### Dữ liệu và quyền sử dụng
 
-<a id="rights"></a>
+COCO val2017 có ảnh thật và khung bao người để đối chiếu. Lấy ngẫu nhiên 220 ID từ danh sách ID đã sắp xếp bằng seed 1617, trước khi lọc theo bất kỳ nhãn nào. 20 ảnh đầu dành cho dev, 200 ảnh sau là pool. Tách theo ID ảnh. COCO không cung cấp mã cảnh cho phép chia này nên manifest ghi unknown. Chưa kiểm tra các cảnh gần trùng.
 
-[Chương trình](experiment.py) tự vẽ 220 cảnh 200 × 96 px, mỗi cảnh có 1–4 hình người hoặc biển báo, với kích thước và sắc độ thay đổi. Mỗi cảnh có seed riêng và một ảnh. 20 cảnh đầu dùng tạo mẫu hình người. 200 cảnh tiếp theo tạo kho ứng viên. Ảnh, nhãn hình học và mẫu detector đều do chương trình tạo tại chỗ cho phép dùng và chia sẻ trong bài lab. Không có dữ liệu cá nhân hay trọng số tải ngoài. [Manifest](data_manifest.csv) ghi nguồn và SHA-256 từng ảnh.
+[Manifest](data_manifest.csv) ghi nguồn, quyền dùng cho lab phi thương mại và SHA-256 từng ảnh. Ảnh gốc và trọng số tải vào bộ nhớ đệm cục bộ. Ba ảnh minh họa bên dưới đã đối chiếu giấy phép trên trang tác giả. Nhãn do COCO cung cấp theo CC BY 4.0. Mã thư viện Torchvision dùng BSD-3-Clause, trọng số lấy từ bản phát hành chính thức. [Điều khoản COCO](https://cocodataset.org/#termsofuse) · [Torchvision](https://github.com/pytorch/vision)
 
 ### Cài đặt và chạy lại
 
-Đã chạy với Python 3.13.17 và Pillow 13.0.0. Từ thư mục chứa README, chạy hai lệnh sau. Lệnh thứ hai tạo lại dữ liệu và ghi lại các bảng minh chứng.
+Đã chạy bằng Python 3.14.10, torch 2.14.1+cu126, torchvision 0.29.1+cu126, Pillow 13.0.0 trên RTX 3050 Laptop 4 GB. Cài bản PyTorch phù hợp CPU/CUDA. Từ thư mục chứa README chạy:
 
 ```powershell
-python -m pip install Pillow==13.0.0
-python experiment.py
+python -m pip install torch==2.14.1 torchvision==0.29.1 Pillow==13.0.0
+python coco_lab.py
 ```
 
-Detector v1 tách tiền cảnh theo độ sáng <160, gom các cột có pixel tiền cảnh liền nhau rồi cắt khung bao. Mỗi vùng được chuẩn hóa về 10 × 20 pixel và so với mẫu trung bình từ người có nhãn ở dev. Điểm bằng (1 − sai số tuyệt đối trung bình/255) × min(1, chiều cao/32). Điểm ≥0,75 là một phát hiện. Hệ số chiều cao mô phỏng một detector yếu với người nhỏ. Điểm là độ tương tự theo quy tắc của thí nghiệm.
+Lần đầu cần mạng để tải chỉ mục COCO, ảnh và trọng số. Chương trình lưu [dự đoán](evidence/predictions.json) và [danh sách đã khóa](evidence/locked.json) rồi mới dùng nhãn pool để xác minh. Hàm xếp hạng chỉ nhận kết quả suy luận. Các tệp data/ và evidence/images/ thuộc bản mô phỏng cũ. Tệp COCO trong evidence/ dùng ID số của ảnh.
 
 ### Đối chứng và kết quả
 
-Cùng kho và ngân sách K=20. Baseline lấy mẫu không hoàn lại, seed 16. Proposed đếm các khung cao dưới 32 px có điểm từ 0,30 đến dưới 0,75, xếp giảm dần theo số khung rồi tăng dần theo ID. Đoạn xếp hạng chỉ nhận dự đoán từ ảnh. Chương trình [lưu hai danh sách](evidence/locked.json) trước khi đọc lại nhãn để xác minh.
+Người nhỏ có khung nhãn cao dưới 32 px trên ảnh gốc. Bỏ qua nhãn iscrowd=1. Ghép lần lượt dự đoán person có điểm ≥0,30 theo điểm giảm dần với nhãn người chưa ghép có IoU lớn nhất, chấp nhận IoU ≥0,50. Một ảnh có lỗi khi còn ít nhất một người nhỏ chưa ghép.
 
-Một ảnh có lỗi nếu có ít nhất một người cao dưới 32 px trên ảnh gốc và mọi phát hiện đều có IoU với người đó dưới 0,50. Các đối tượng trong bộ mô phỏng nằm ở các vùng ngang riêng biệt.
-
-| Cách chọn | Ảnh có lỗi / ảnh chọn | Tỷ lệ |
+| Cách chọn từ cùng pool | Ảnh có lỗi / đã chọn | Tỷ lệ |
 |---|---:|---:|
-| Ngẫu nhiên | 11/20 | 55% |
-| Ưu tiên dự đoán yếu | 13/20 | 65% |
+| Ngẫu nhiên không hoàn lại, seed 16 | 0/20 | 0% |
+| Đếm khung person cao <32 px có điểm từ 0,05 đến dưới 0,30, xếp số lượng giảm dần rồi ID tăng dần | 5/20 | 25% |
 
-Chênh lệch **+10 điểm phần trăm**, tương ứng thêm 2 ảnh ở cùng ngân sách. [Kết quả từng lượt chọn và đường dẫn minh chứng](evidence/selected.csv). Khung đỏ là người nhỏ bị bỏ sót, xanh lá là nhãn người còn lại, xanh dương là phát hiện của detector.
+Chênh lệch **+25 điểm phần trăm**. Khung đỏ đánh dấu người nhỏ bị bỏ sót. Xanh dương là dự đoán person đạt ngưỡng vận hành.
 
-![Cảnh 021 có người cao 16 px bị bỏ sót](evidence/images/scene-021.png)
+![COCO 364884](evidence/photo-364884.jpg)
 
-![Cảnh 071 có hai người nhỏ, tính một ảnh có lỗi](evidence/images/scene-071.png)
+**364884 · Hạng 1.** Có 43 khung yếu và 6 người nhỏ bị bỏ sót. Khi tính tỷ lệ, đây là 1 ảnh có lỗi. [Catching air — bryangeek](https://www.flickr.com/photos/bryangeek/102170614/) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). Bản thêm khung dùng cùng giấy phép.
 
-![Cảnh 188 chỉ có biển báo nhưng được ưu tiên](evidence/images/scene-188.png)
+![COCO 549390](evidence/photo-549390.jpg)
+
+**549390 · Hạng 3.** Ba người nhỏ bị bỏ sót cao khoảng 26,1 px, 19,1 px và 8,8 px. [Brompton World Championships 2009 — johnspooner](https://www.flickr.com/photos/johnspooner/3980730371/) · [CC BY-NC 2.0](https://creativecommons.org/licenses/by-nc/2.0/). Đã thêm khung.
+
+![COCO 190923](evidence/photo-190923.jpg)
+
+**190923 · Hạng 5.** Ảnh có 12 khung yếu nhưng tất cả người nhỏ có nhãn hợp lệ đều được phát hiện. [IMG_0118 — tara_siuk](https://www.flickr.com/photos/tara_siuk/3706332805/) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Đã thêm khung.
 
 ### Phân tích lỗi và bước tiếp theo
 
-Cảnh 188 đứng thứ 7 trong danh sách proposed dù chỉ có biển báo. Dáng biển hẹp và phần trụ tạo ra nhiều vùng nhỏ có điểm trong khoảng ưu tiên. Trong thử nghiệm tiếp theo có thể học thêm mẫu biển báo từ dev để phân biệt hai dạng. Kết quả hiện phụ thuộc vào quy tắc phạt chiều cao, nền đơn giản và một lần lấy mẫu. Để đánh giá khả năng áp dụng ngoài mô phỏng, cần lặp trên ảnh thực có quyền dùng và detector độc lập với bộ sinh dữ liệu.
+Ca 190923 cho thấy một ảnh có thể có nhiều khung yếu và đồng thời có đủ khung mạnh để phát hiện hết người nhỏ. Ngược lại, người không tạo ra dự đoán nào cũng có thể bị cách xếp hạng này bỏ qua. Chỉ có một pool, một seed đối chứng và K=20. Lần sau có thể khóa trước nhiều seed hoặc thử bất đồng giữa hai detector trên dev.
 
 ### Demo và đóng góp
 
-Codex đã triển khai bộ sinh dữ liệu, detector, hai phương pháp chọn ảnh, bước xác minh và báo cáo. Bước đã chạy là tái tạo toàn bộ phép thử bằng lệnh trên. Khi demo, mở cảnh 188, chỉ ra biển báo và đối chiếu dòng proposed tương ứng trong CSV. Nhóm bổ sung tên, công việc từng thành viên thực sự thực hiện và mã nhóm chính thức trước khi gửi Lab Coach.
+Mở dòng proposed hạng 5 trong CSV, đối chiếu ảnh 190923 và danh sách missed rỗng trong [bản xác minh](evidence/190923.json). Codex đã thực hiện lấy mẫu, chạy suy luận, kiểm chứng tự động và viết báo cáo. Nhóm bổ sung mã nhóm, tên và công việc thực tế của từng thành viên trước khi nộp.

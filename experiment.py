@@ -1,4 +1,4 @@
-﻿"""Run from the lab directory with Python 3.13 and Pillow 13."""
+"""Run from the lab directory with Python 3.13 and Pillow 13."""
 import csv
 import hashlib
 import json
@@ -132,4 +132,5 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    from coco_lab import main as run_coco
+    run_coco()
