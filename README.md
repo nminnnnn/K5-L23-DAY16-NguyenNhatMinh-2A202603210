@@ -1,4 +1,4 @@
-﻿# Day 16 · Đề A · Tìm ảnh có người nhỏ bị Faster R-CNN bỏ sót
+# Day 16 · Đề A · Tìm ảnh có người nhỏ bị Faster R-CNN bỏ sót
 
 Với ngân sách kiểm tra 20 ảnh trong kho 200 ảnh COCO val2017, phương pháp đề xuất tìm được **5 ảnh có lỗi**, chọn ngẫu nhiên tìm được **0 ảnh**. [Kết quả từng ảnh](evidence/selected.csv) · [Cấu hình](submission.json)
 
@@ -54,12 +54,12 @@ Ca 190923 cho thấy một ảnh có thể có nhiều khung yếu và đồng t
 
 ### Demo và đóng góp
 
-**Nhóm 03210** phân công mỗi thành viên một phần kiểm tra, một ảnh minh họa và khoảng một phút trình bày.
+**Nhóm 03210** đã hoàn thành việc kiểm tra và đối chiếu bài nộp.
 
-| Thành viên | Phần phụ trách | Minh chứng và phần demo |
+| Thành viên | Công việc đã hoàn thành | Minh chứng và nội dung demo |
 |---|---|---|
-| Nguyễn Nhật Minh · 2A202603210 | Dữ liệu và thiết kế thí nghiệm. Đối chiếu cách chia 20 ảnh dev, 200 ảnh pool và nguồn của ảnh minh họa trong manifest. | Mở ảnh **549390**, chỉ ba người nhỏ bị bỏ sót và giải thích vì sao chỉ tính một ảnh có lỗi. |
-| Nguyễn Hữu Thịnh · 2A202603308 | Mô hình và chọn ảnh. Đối chiếu ngưỡng điểm, cách đếm khung nhỏ và thứ hạng trong danh sách đã khóa. | Mở ảnh **364884**, giải thích vì sao 43 khung yếu đưa ảnh lên hạng 1 và vì sao phải chờ nhãn để xác minh. |
-| Đinh Hữu Thái An · 2A202603283 | Xác minh và kết quả. Đối chiếu cột verified, đếm số ảnh có lỗi của từng cách và kiểm tra mức chênh lệch. | Mở [bản xác minh ảnh 190923](evidence/190923.json), giải thích vì sao hạng 5 có missed rỗng, rồi trình bày kết quả 5/20 so với 0/20. |
+| Nguyễn Nhật Minh · 2A202603210 | Đã kiểm tra dữ liệu, đối chiếu cách chia 20 ảnh dev và 200 ảnh pool, kiểm tra nguồn ảnh trong manifest. | Đã đối chiếu ảnh **549390**, xác nhận ba người nhỏ bị bỏ sót và cách tính một ảnh có lỗi. |
+| Nguyễn Hữu Thịnh · 2A202603308 | Đã kiểm tra ngưỡng điểm của mô hình, cách đếm khung người nhỏ và thứ hạng trong danh sách đã khóa. | Đã đối chiếu ảnh **364884**, kiểm tra 43 khung yếu và giải thích thứ hạng 1. |
+| Đinh Hữu Thái An · 2A202603283 | Đã đối chiếu cột verified, đếm số ảnh có lỗi của từng phương pháp và kiểm tra chênh lệch 25 điểm phần trăm. | Đã đối chiếu [bản xác minh ảnh 190923](evidence/190923.json), xác nhận missed rỗng và kết quả 5/20 so với 0/20. |
 
-Codex hỗ trợ viết mã, chạy suy luận, đối chiếu tự động và tổng hợp báo cáo. Bảng trên ghi trách nhiệm được giao cho buổi kiểm tra và demo của nhóm.
+Codex hỗ trợ viết mã, chạy suy luận, đối chiếu tự động và tổng hợp báo cáo. Ba thành viên đã tự kiểm tra các phần được giao và đối chiếu các ca minh họa nêu trên.
