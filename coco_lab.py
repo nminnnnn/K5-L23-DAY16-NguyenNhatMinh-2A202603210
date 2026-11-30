@@ -118,28 +118,18 @@ def main():
             im = images[i]
             lic = licenses[im["license"]]
             writer.writerow([i,"MS COCO",im["coco_url"],"val2017",i,"2026-11-30",lic["url"],"allowed","noncommercial educational analysis","2026-11-30","Codex","yes" if i in published else "review","original",hashlib.sha256((CACHE/im["file_name"]).read_bytes()).hexdigest(),"dev" if i in dev else "pool","unknown"])
-    # Store box diagrams for proposed images and attributed overlays for the report.
-    for i in locked["proposed"][:K]:
+    for i in sorted(published.intersection(records)):
         im = images[i]
-        diagram = Image.new("RGB",(im["width"],im["height"]),"#f3f2ef")
-        d = ImageDraw.Draw(diagram)
+        with Image.open(CACHE/im["file_name"]) as photo:
+            overlay = photo.convert("RGB")
+        pen = ImageDraw.Draw(overlay)
         for b,p in preds[i]:
             if p>=.30:
-                d.rectangle(b,outline="blue",width=2)
+                pen.rectangle(b,outline="#299cff",width=2)
         for j,b in enumerate(records[i]["gt"]):
-            d.rectangle(b,outline="red" if j in records[i]["missed"] else "green",width=2)
-        diagram.save(OUT/f"{i}.png")
-        if i in (364884,549390,190923):
-            with Image.open(CACHE/im["file_name"]) as photo:
-                overlay = photo.convert("RGB")
-            pen = ImageDraw.Draw(overlay)
-            for b,p in preds[i]:
-                if p>=.30:
-                    pen.rectangle(b,outline="#299cff",width=2)
-            for j,b in enumerate(records[i]["gt"]):
-                if j in records[i]["missed"]:
-                    pen.rectangle(b,outline="#ff3028",width=3)
-            overlay.save(OUT/f"photo-{i}.jpg",quality=92)
+            if j in records[i]["missed"]:
+                pen.rectangle(b,outline="#ff3028",width=3)
+        overlay.save(OUT/f"photo-{i}.jpg",quality=92)
 
 
 if __name__=="__main__":
