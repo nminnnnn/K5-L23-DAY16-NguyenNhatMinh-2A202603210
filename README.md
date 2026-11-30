@@ -8,7 +8,7 @@ Giả thuyết là các dự đoán người nhỏ có điểm thấp giúp tìm
 
 ### Dữ liệu và quyền sử dụng
 
-COCO val2017 có ảnh thật và khung bao người để đối chiếu. Lấy ngẫu nhiên 220 ID từ danh sách ID đã sắp xếp bằng seed 1617, trước khi lọc theo bất kỳ nhãn nào. 20 ảnh đầu dành cho dev, 200 ảnh sau là pool. Tách theo ID ảnh. COCO không cung cấp mã cảnh cho phép chia này nên manifest ghi unknown. Chưa kiểm tra các cảnh gần trùng.
+COCO val2017 có ảnh thật và khung bao người để đối chiếu. Lấy ngẫu nhiên 220 ID từ danh sách ID đã sắp xếp bằng seed 1617, trước khi lọc theo bất kỳ nhãn nào. 20 ảnh đầu dành cho dev, 200 ảnh sau là pool. Tách theo ID ảnh. COCO không cung cấp mã cảnh cho phép chia này nên manifest ghi unknown. Chưa kiểm tra các cảnh gần trùng. Các ngưỡng được ấn định cho lần chạy này. Báo cáo chưa có so sánh các ngưỡng trên dev.
 
 [Manifest](data_manifest.csv) ghi nguồn, quyền dùng cho lab phi thương mại và SHA-256 từng ảnh. Ảnh gốc và trọng số tải vào bộ nhớ đệm cục bộ. Ba ảnh minh họa bên dưới đã đối chiếu giấy phép trên trang tác giả. Nhãn do COCO cung cấp theo CC BY 4.0. Mã thư viện Torchvision dùng BSD-3-Clause, trọng số lấy từ bản phát hành chính thức. [Điều khoản COCO](https://cocodataset.org/#termsofuse) · [Torchvision](https://github.com/pytorch/vision)
 
@@ -21,7 +21,7 @@ python -m pip install torch==2.14.1 torchvision==0.29.1 Pillow==13.0.0
 python coco_lab.py
 ```
 
-Lần đầu cần mạng để tải chỉ mục COCO, ảnh và trọng số. Chương trình lưu [dự đoán](evidence/predictions.json) và [danh sách đã khóa](evidence/locked.json) rồi mới dùng nhãn pool để xác minh. Hàm xếp hạng chỉ nhận kết quả suy luận. Các tệp data/ và evidence/images/ thuộc bản mô phỏng cũ. Tệp COCO trong evidence/ dùng ID số của ảnh.
+Lần đầu cần mạng để tải chỉ mục COCO, ảnh và trọng số. Chương trình lưu [dự đoán](evidence/predictions.json) và [danh sách đã khóa](evidence/locked.json) rồi mới dùng nhãn pool để xác minh. Hàm xếp hạng chỉ nhận kết quả suy luận. Tệp COCO trong evidence/ dùng ID số của ảnh.
 
 ### Đối chứng và kết quả
 
@@ -45,6 +45,8 @@ Chênh lệch **+25 điểm phần trăm**. Khung đỏ đánh dấu người nh
 ![COCO 190923](evidence/photo-190923.jpg)
 
 **190923 · Hạng 5.** Ảnh có 12 khung yếu nhưng tất cả người nhỏ có nhãn hợp lệ đều được phát hiện. [IMG_0118 — tara_siuk](https://www.flickr.com/photos/tara_siuk/3706332805/) · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). Đã thêm khung.
+
+**Kiểm tra bổ sung sau khi khóa danh sách.** Áp dụng cùng quy tắc ghép khung cho toàn bộ 200 ảnh cho thấy 10 ảnh có lỗi mục tiêu. Trong 20 ảnh ưu tiên, phương pháp tìm được 5 trong tổng số 10 ảnh lỗi. Khi lấy ngẫu nhiên 20 ảnh không hoàn lại, số ảnh lỗi kỳ vọng là 20 × 10/200 = 1. Xác suất chọn trúng 0 ảnh lỗi là C(190,20)/C(200,20), khoảng 34%.
 
 ### Phân tích lỗi và bước tiếp theo
 
