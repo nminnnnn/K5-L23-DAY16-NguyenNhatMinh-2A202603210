@@ -1,0 +1,16 @@
+{
+  "schema": "day16-codex-v1",
+  "group_id": "",
+  "track": "A",
+  "status": "partial",
+  "protocol": {
+    "pool": "Synthetic pedestrians v1, scene-020 to scene-219",
+    "evaluation_unit": "image",
+    "baseline": {"name": "Uniform random without replacement", "seed": 16},
+    "proposed": {"name": "Count boxes h<32 and score in [0.30,0.75), break ties by sample_id", "seed": null},
+    "split_rule": "Independent scene per seed; scenes 000-019 dev, 020-219 pool.",
+    "verification_rule": "Silhouette template detector v1, threshold 0.75, IoU >= 0.50. Open pool labels after locking both lists.",
+    "k": 20,
+    "target_failure": "At least one simulated person under 32 pixels tall in the original image with no matching person detection."
+  }
+}
